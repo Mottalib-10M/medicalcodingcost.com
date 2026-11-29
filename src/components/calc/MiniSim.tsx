@@ -87,8 +87,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               ? <tr key={l}><td colSpan={2} className="py-1.5 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}<span className="block font-medium text-navy-900">{x}</span></td></tr>
               : <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>))}
           </tbody></table>
-          {out.note && <p className="mt-2 text-xs text-navy-500">{out.note}</p>}
         </div>
+        {/* note longue : pleine largeur sous les deux colonnes, pas coincée à droite d'un vide */}
+        {out.note && <p data-note className="text-xs text-navy-500 sm:col-span-2">{out.note}</p>}
       </div>
       {lien && <a data-lien-reponse={out.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block rounded-lg border border-accent-300 bg-accent-50 px-3 py-2 text-sm font-semibold text-accent-800 hover:bg-accent-100">{lien[0]}</a>}
     </div>

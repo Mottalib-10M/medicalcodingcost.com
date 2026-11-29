@@ -190,6 +190,6 @@ header nav[aria-label] a > span > span { color: #FFD1DC !important; }
 /* carte du simulateur juste sous le bandeau (le my-8 du composant laissait ~60 px vides) */
 main header[class^="mb-"] ~ [data-outil] .rechner-mini { margin-top: .5rem !important; }
 /* fil d'Ariane posé sur le bandeau (pas de bande blanche au-dessus) */
-main > div:first-child:not(:has(header[class^="mb-"])):has(~ * header[class^="mb-"] > h1) { background:#B31942 !important; box-shadow:0 0 0 100vmax #B31942; clip-path:inset(0 -100vmax); margin:0 !important; padding-top:10px !important; padding-bottom:2px !important; }
+main > div:first-child:not(:has(header[class^="mb-"])):has(~ * header[class^="mb-"] > h1) { background:#B31942 !important; box-shadow:0 0 0 100vmax #B31942; clip-path:inset(0 -100vmax); margin:0 auto !important; padding-top:10px !important; padding-bottom:2px !important; }
 main > div:first-child:not(:has(header[class^="mb-"])):has(~ * header[class^="mb-"] > h1) * { color:#fff !important; }
 /* === fin de la charte du pays === */
