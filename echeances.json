@@ -34,5 +34,11 @@
   "chiffre": "IPEDS Completions 2023-24 provisoire (septembre 2025) : remplacer par la version finale ou le fichier 2024-25 dès parution (aussi cité sur /en/method/)",
   "source": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
   "relireLe": "2027-01-15"
+ },
+ {
+  "page": "/en/method/",
+  "chiffre": "IPEDS Completions 2023-24 provisoire (septembre 2025) : citer la version finale ou le fichier 2024-25 dès parution",
+  "source": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+  "relireLe": "2027-01-15"
  }
 ]
