@@ -33,12 +33,12 @@ describe('totals and renewal', () => {
     expect(totalCost({ id: 'cpc', member: true, prep: 0, books: 0, years: 2 }).total).toBe(425 + 229 + 229);
   });
   it('CCS non-member over two years: one sitting by default, expected sittings only when asked', () => {
-    expect(totalCost({ id: 'ccs', member: false, prep: 0, books: 0, years: 2 }).total).toBe(399 + 218);
+    expect(totalCost({ id: 'ccs', member: false, prep: 0, books: 0, years: 2 }).total).toBe(399 + 249);
     const t = totalCost({ id: 'ccs', member: false, sittings: expectedAttempts(0.84), prep: 0, books: 0, years: 2 });
-    expect(t.total).toBeCloseTo(399 / 0.84 + 218, 6);
+    expect(t.total).toBeCloseTo(399 / 0.84 + 249, 6);
   });
   it('AHIMA renewal: fee per full cycle, extras added', () => {
-    expect(renewal('ccs', { member: false, years: 4 }).total).toBe(436);
+    expect(renewal('ccs', { member: false, years: 4 }).total).toBe(2 * 249);
     expect(renewal('ccs', { member: true, years: 2, extraCreds: 1 }).total).toBe(2 * 149 + 120);
     expect(renewal('cpc', { member: true, years: 3 }).ceus).toBe(36);
   });
@@ -108,15 +108,15 @@ describe('comparisons count both credentials the same way', () => {
   it('one sitting each, then one retake each', () => {
     const one = compareTwo('cpc', 'ccs', { years: 2, sittings: 1, ahimaMember: false });
     expect(one.a.total).toBe(425 + 229 + 229);
-    expect(one.b.total).toBe(399 + 218);
+    expect(one.b.total).toBe(399 + 249);
     expect(one.a.sittings).toBe(one.b.sittings);
     const two = compareTwo('cpc', 'ccs', { years: 2, sittings: 2, ahimaMember: false });
     expect(two.a.total).toBe(499 + 229 + 229);
-    expect(two.b.total).toBe(2 * 399 + 218);
+    expect(two.b.total).toBe(2 * 399 + 249);
     expect(two.a.sittings).toBe(2);
     expect(two.b.sittings).toBe(2);
     expect(two.cheaper).toBe('cpc');
-    expect(two.diff).toBe(2 * 399 + 218 - (499 + 458));
+    expect(two.diff).toBe(2 * 399 + 249 - (499 + 458));
   });
   it('no AHIMA exam gets fractional retakes in a comparison, whatever the pair', () => {
     for (const a of ['cpc', 'cca', 'ccs', 'ccsp'] as const) for (const b of ['cpc', 'cca', 'ccs', 'ccsp'] as const) for (const n of [1, 2]) {
@@ -133,10 +133,10 @@ describe('comparisons count both credentials the same way', () => {
       expect(out.rows[2][0], kind).toMatch(/^Difference/);
     }
     const home = getSpec('compare').run({ a: 0, b: 6, y: 2, n: 1, m: 0 });
-    expect(home.head[1]).toBe('CPC $883\nCCS $617');
+    expect(home.head[1]).toBe('CPC $883\nCCS $648');
     expect(home.rows[0][0]).toBe('CPC (AAPC) = $425 voucher + $229 AAPC dues, year 1 + $229 AAPC dues, 1 more year');
-    expect(home.rows[1][0]).toBe('CCS (AHIMA) = $399 exam fee + $218 renewal fee, due every 2 years to keep it');
-    expect(home.rows[2]).toEqual(['Difference: the CCS costs less by', '$266']);
+    expect(home.rows[1][0]).toBe('CCS (AHIMA) = $399 exam fee + $249 renewal fee, due every 2 years to keep it');
+    expect(home.rows[2]).toEqual(['Difference: the CCS costs less by', '$235']);
   });
 });
 
@@ -162,7 +162,7 @@ describe('one default assumption on every calculator', () => {
   it('the CCA page shows the CCA on its own first, then labels its CCS line as the exam fee only', () => {
     const out = run('cca-path');
     expect(out.head[0]).toContain(assumption());
-    expect(out.rows[0]).toEqual(['CCA = $299 exam fee + $218 renewal fee, due every 2 years to keep it', '$517']);
+    expect(out.rows[0]).toEqual(['CCA = $299 exam fee + $249 renewal fee, due every 2 years to keep it', '$548']);
     expect(out.rows[1]).toEqual(['Later step: CCS exam fee only, taken once', '$399']);
     expect(out.note).toContain(`$${standardCost('ccs').total}`);
     expect(JSON.stringify(out)).not.toMatch(/\$0\b/);
@@ -201,7 +201,7 @@ describe('third round: totals that can be checked by hand', () => {
   });
   it('the CCS-P calculator says in its result when one retake each flips the cheaper one', () => {
     const out = getSpec('ccsp-cpc').run({ y: 2, n: 1, m: 0 });
-    expect(out.alert).toContain('$1,016');
+    expect(out.alert).toContain('$1,047');
     expect(out.alert).toContain('$957');
     expect(out.alert).toContain('the CPC becomes cheaper');
     expect(getSpec('ccsp-cpc').run({ y: 2, n: 2, m: 0 }).alert).toBeUndefined();

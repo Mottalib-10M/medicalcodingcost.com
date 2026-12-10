@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of total-cost calculators for US medical coding and billing credentials, built from the fee pages of the credentialing bodies"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes Medical Coding Cost. We read the exam, membership and renewal fees that AAPC and AHIMA publish for the CPC, COC, CIC, CRC, CPB, CCA, CCS and CCS-P credentials, the exam formats and the first-time pass rates AHIMA publishes, and the federal IPEDS completions file for coding programs, note the date each figure was read, and turn them into one number: what a credential costs from the exam to the first renewals. We sell no course, list no school and ask for no e-mail or phone number. Not affiliated with AAPC, AHIMA, NHA or any school."};

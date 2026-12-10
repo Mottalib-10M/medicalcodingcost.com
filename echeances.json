@@ -1,0 +1,38 @@
+[
+ {
+  "page": "/en/cpc-exam-cost/",
+  "chiffre": "Prix des bons AAPC 2027 (1 et 2 tentatives)",
+  "source": "https://www.aapc.com/certifications/exams",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/",
+  "chiffre": "Cotisation AAPC 2027 (individuelle, étudiante)",
+  "source": "https://www.aapc.com/memberships/",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/medical-coding-code-books/",
+  "chiffre": "Prix membre du lot de codebooks AAPC 2027",
+  "source": "https://www.aapc.com/memberships/",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/medical-coding-code-books/",
+  "chiffre": "Listes de codebooks AHIMA 2027 (CCA, CCS, CCS-P) et date d'entrée en vigueur",
+  "source": "https://www.ahima.org/certification-careers/certifications-overview/ccs/",
+  "relireLe": "2027-02-01"
+ },
+ {
+  "page": "/en/",
+  "chiffre": "Bascule du comparateur sur les frais d'examen AHIMA 2027 (déjà publiés, params-2026.json ahima.exams2027)",
+  "source": "https://www.ahima.org/certification-careers/apply/",
+  "relireLe": "2027-01-01"
+ },
+ {
+  "page": "/en/medical-coding-programs-by-state/",
+  "chiffre": "IPEDS Completions 2023-24 provisoire (septembre 2025) : remplacer par la version finale ou le fichier 2024-25 dès parution (aussi cité sur /en/method/)",
+  "source": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+  "relireLe": "2027-01-15"
+ }
+]

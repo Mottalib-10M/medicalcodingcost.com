@@ -1,5 +1,5 @@
 {
- "_lisezmoi": "Every fee, format, rule and pass rate shown by the site lives here, read by hand on 2026-11-13 on the page named in `sources` (AAPC pages: fees inside the page's FAQ data; AHIMA pages: certification pages, Recertification Guide PDF, membership types). AHIMA's terms require written approval for links to inner pages: AHIMA is cited by page name and linked at its home page only. NHA (CBCS) refused automated reading (HTTP 403): not costed. No salary figure (portfolio rule of 2026-11-01). Manual update: no schedule is promised.",
+ "_lisezmoi": "Every fee, format, rule and pass rate shown by the site lives here, read by hand on 2026-11-13 on the page named in `sources` (AAPC pages: fees inside the page's FAQ data; AHIMA pages: certification pages, Recertification Guide PDF, membership types). AHIMA's terms require written approval for links to inner pages: AHIMA is cited by page name and linked at its home page only. NHA (CBCS) refused automated reading (HTTP 403): not costed. No salary figure (portfolio rule of 2026-11-01). Manual update: no schedule is promised. 2026-12-10: AHIMA non-member recertification fee corrected from 218 to 249 (Recertification Guide, September 2026, p. 14; ahima.org recertify page), 2027 AHIMA exam fees added (exams2027).",
  "year": 2026,
  "retrieved_at": "2026-11-13",
  "valid_from": "2026-01-01",
@@ -350,6 +350,15 @@
     ]
    }
   },
+  "exams2027": {
+   "_note": "AHIMA, Apply to take an exam, read on 2026-12-10: fees in force from January 1, 2027 (published, not estimated).",
+   "read": "2026-12-10",
+   "from": "2027-01-01",
+   "cca": { "member": 209, "nonMember": 309 },
+   "ccs": { "member": 309, "nonMember": 409 },
+   "ccsp": { "member": 309, "nonMember": 409 },
+   "rhit": { "member": 239, "nonMember": 339 }
+  },
   "pearson": {
    "freeBusinessDays": 15,
    "feeFromDays": 14,
@@ -372,7 +381,7 @@
     "ccsp": 20
    },
    "cycleYears": 2,
-   "nonMember": 218,
+   "nonMember": 249,
    "nonMemberExtra": 50,
    "member": 100,
    "memberExtra": 20,
